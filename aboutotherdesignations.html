@@ -32,16 +32,6 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-heigh
 .frame{max-width:1120px;margin:0 auto;padding:2rem 2rem 4rem}
 .masthead{display:flex;align-items:center;gap:1rem;padding:1.5rem 2rem;border-bottom:none;margin-bottom:2rem;background:var(--accent);color:#fff;box-shadow:0 2px 4px rgba(0,0,0,0.05)}
 .masthead-title{font-family:var(--sans);font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
-.hero-nav{position:relative;margin-left:auto;align-self:flex-start}
-.hero-nav-btn{font-family:var(--sans);font-size:1.1rem;font-weight:600;padding:1rem 1.75rem;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.45);color:#fff;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:.5rem;letter-spacing:.03em;transition:background .15s,border-color .15s;white-space:nowrap}
-.hero-nav-btn:hover,.hero-nav:focus-within .hero-nav-btn{background:rgba(255,255,255,0.25);border-color:rgba(255,255,255,0.75)}
-.hero-nav-chevron{transition:transform .2s;font-size:.7rem}
-.hero-nav:hover .hero-nav-chevron,.hero-nav:focus-within .hero-nav-chevron{transform:rotate(180deg)}
-.hero-nav-menu{display:none;position:absolute;top:100%;right:0;background:#fff;border-radius:0;box-shadow:0 4px 20px rgba(0,0,0,0.15);list-style:none;min-width:min(400px,calc(100vw - 2rem));z-index:100}
-.hero-nav:hover .hero-nav-menu,.hero-nav:focus-within .hero-nav-menu,.hero-nav.open .hero-nav-menu{display:block}
-.hero-nav-menu a{display:flex;align-items:center;min-height:4.5rem;padding:0 3rem;color:var(--ink);text-decoration:none;font-size:1.25rem;font-weight:500;transition:background .1s,color .1s}
-.hero-nav-menu a:hover{background:var(--accent-light);color:var(--accent)}
-.hero-nav-menu li+li a{border-top:1px solid var(--rule)}
 
 .about-content{margin-bottom:2rem}
 .about-content p{font-size:.9rem;line-height:1.7;margin-bottom:1rem}
@@ -75,11 +65,13 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-heigh
 .colophon a:hover{text-decoration:underline}
 
 /* ── Responsive ── */
-@media(max-width:600px){.hero-nav-menu{right:auto;left:0}.frame{padding:1rem}.masthead{flex-direction:column;gap:.25rem;padding:1.25rem 1.5rem;align-items:flex-start}}
+@media(max-width:600px){.frame{padding:1rem}.masthead{flex-direction:column;gap:.25rem;padding:1.25rem 1.5rem;align-items:flex-start}}
 
 .hero{background:var(--accent);color:#fff;padding:4rem 2rem;margin-bottom:3rem;display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
 .hero-text{max-width:600px}
 .hero-title{font-family:var(--sans);font-size:3rem;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:.5rem}
+.hero-title a{color:inherit;text-decoration:none}
+.hero-title a:hover{text-decoration:underline}
 .hero-sub{font-size:1rem;color:rgba(255,255,255,0.9);letter-spacing:.05em;font-weight:600}
 .hero-credit{display:block;margin-top:.75rem;font-size:.75rem;color:rgba(255,255,255,0.7);font-weight:400}
 .hero-credit a{color:#fff;text-decoration:none}
@@ -90,17 +82,10 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-heigh
 <body>
 <header class="hero">
   <div class="hero-text">
-    <h1 class="hero-title">Scottish Nature Data</h1>
+    <h1 class="hero-title"><a href="index.html">Scottish Nature Data</a></h1>
     <span class="hero-sub">Environmental information for your local area</span>
     <span class="hero-credit"><b></b>Website by <a href="https://www.danparis.net" target="_blank" rel="noopener">Dan Paris</a></b></span>
   </div>
-  <nav class="hero-nav" aria-label="Site navigation">
-    <button class="hero-nav-btn" aria-haspopup="true">Pages <span class="hero-nav-chevron">▾</span></button>
-    <ul class="hero-nav-menu" role="menu">
-      <li role="none"><a href="index.html" role="menuitem">Nature data</a></li>
-      <li role="none"><a href="pollingdashboard.html" role="menuitem">Polling data</a></li>
-    </ul>
-  </nav>
 </header>
 <div class="frame">
 
@@ -205,19 +190,6 @@ async function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
-</script>
-<script>
-!function(){
-  document.querySelectorAll(".hero-nav-btn").forEach(function(btn){
-    btn.addEventListener("click",function(e){
-      e.stopPropagation();
-      btn.closest(".hero-nav").classList.toggle("open");
-    });
-  });
-  document.addEventListener("click",function(){
-    document.querySelectorAll(".hero-nav.open").forEach(function(n){n.classList.remove("open");});
-  });
-}();
 </script>
 </body>
 </html>
