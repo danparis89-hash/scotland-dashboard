@@ -181,6 +181,7 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
   .site-header{grid-template-columns:1fr auto;gap:.5rem;padding:.75rem 1rem}
   .site-name{white-space:normal;word-break:break-word}
   .site-meta{display:none}
+  .site-condition-summary{white-space:normal;max-width:10rem}
   .wq-item{flex-wrap:wrap;gap:.5rem}
   .wq-name{white-space:normal;width:100%}
 }
@@ -378,7 +379,7 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
     </section>
 
     <footer class="colophon">
-      <span>Data published by NatureScot and SEPA, reproduced under Open Government Licence. Boundaries: <a href="https://mapit.mysociety.org" target="_blank" rel="noopener">Powered by MapIt</a>. This site is produced by <a href=www.danparis.net>Dan Paris</a> as a public project to support citizen engagement in environmental issues.</span>
+      <span>Data published by NatureScot and SEPA, reproduced under Open Government Licence. Boundaries: <a href="https://mapit.mysociety.org" target="_blank" rel="noopener">Powered by MapIt</a>. This site is produced by <a href="https://www.danparis.net" target="_blank" rel="noopener">Dan Paris</a> as a public project to support citizen engagement in environmental issues.</span>
     </footer>
 
   </main>
@@ -399,7 +400,7 @@ const CONFIG = {
 /* ═══════════════════════════════════════════════════════════
    STATE
    ═══════════════════════════════════════════════════════════ */
-const STATE = { siteData: null, metadata: null, regions: null, sites: null, pressures: null, otherDesigIndex: null, bathingWater: null, lastQuery: null,
+const STATE = { siteData: null, metadata: null, regions: null, sites: null, pressures: null, otherDesigIndex: null, bathingWater: null, lastQuery: null, wqRequest: 0,
   currentSites: null, currentOD: null, showDistanceOD: false, currentWQ: null, currentBW: null, showDistanceBW: false,
   activeFilters: { sites: [], od: [], wq: [], bw: [] } };
 
@@ -539,7 +540,7 @@ async function handlePostcodeSearch() {
     const odResults = searchDesignationsByProximity(lat, lng, radiusKm);
     renderOtherDesignations(odResults, true);
 
-    fetchAndRenderWaterQuality(lat, lng, radiusKm);
+    loadWaterQuality(() => fetchWaterQualityByPoint(lat, lng, radiusKm));
 
     searchAndRenderBathingWater(lat, lng, radiusKm);
 
@@ -560,7 +561,7 @@ async function handleDropdownFilter() {
       labels.push(dd.options[dd.selectedIndex].textContent);
     }
   }
-  if (!selectedIds.length) { clearResults(); clearODResults(); clearWQResults(); clearBWResults(); setStatus("", ""); setODStatus("", ""); setWQStatus("", ""); setBWStatus("", ""); return; }
+  if (!selectedIds.length) { STATE.wqRequest++; clearResults(); clearODResults(); clearWQResults(); clearBWResults(); setStatus("", ""); setODStatus("", ""); setWQStatus("", ""); setBWStatus("", ""); return; }
 
   const siteSet = new Set();
   for (const areaId of selectedIds) {
@@ -572,7 +573,9 @@ async function handleDropdownFilter() {
   renderSites(sitesArr, false);
 
   setODStatus("loading", "Searching designations…");
-  setWQStatus("loading", "Searching water bodies…");
+  // Regions are larger, so their boundary is simplified a little more
+  const tolerance = EL.ddSPE.value ? 0.001 : 0.0005;
+  loadWaterQuality(() => fetchWaterQualityByArea(selectedIds[0], tolerance));
   setBWStatus("loading", "Searching bathing waters…");
   try {
     const areaUrl = `${CONFIG.MAPIT_BASE}/area/${encodeURIComponent(selectedIds[0])}.geojson`;
@@ -590,20 +593,9 @@ async function handleDropdownFilter() {
     const bwInArea = (STATE.bathingWater || []).filter(s => pointInGeometry(s.lat, s.lng, areaGeo));
     bwInArea.sort((a, b) => a.name.localeCompare(b.name));
     renderBathingWater(bwInArea.map(s => ({ ...s, dist: null })), false);
-
-    try {
-      const bbox = geojsonBbox(areaGeo);
-      const wqResults = await fetchWaterQualityByEnvelope(bbox);
-      renderWaterQuality(wqResults);
-    } catch (err) {
-      setWQStatus("error", `Could not load water quality data: ${err.message}`);
-      clearWQResults();
-    }
   } catch {
     setODStatus("error", "Could not load boundary data.");
     clearODResults();
-    setWQStatus("error", "Could not load boundary data.");
-    clearWQResults();
     setBWStatus("error", "Could not load boundary data.");
     clearBWResults();
   }
@@ -784,16 +776,14 @@ function renderFeatureTable(card) {
    HEADLINE SUMMARY
    ═══════════════════════════════════════════════════════════ */
 function renderSummaryPanel(cards) {
-  const condCounts = { "Favourable": 0, "Unfavourable": 0, "Recovering": 0, "Not Assessed": 0 };
+  const condCounts = { "Favourable": 0, "Unfavourable recovering": 0, "Unfavourable": 0, "Not assessed": 0 };
   const pressureCounts = {};
   let totalFeatures = 0;
 
   for (const c of cards) {
     for (const f of c.features) {
       totalFeatures++;
-      const cs = f.conditionSummary || "Not Assessed";
-      if (cs in condCounts) condCounts[cs]++;
-      else condCounts["Not Assessed"]++;
+      condCounts[conditionGroup(f)]++;
 
       for (const p of (f.pressures || [])) {
         const name = p.name || "Unknown";
@@ -805,16 +795,18 @@ function renderSummaryPanel(cards) {
   if (!totalFeatures) return "";
 
   const condColours = {
-    "Favourable": "var(--success)", "Recovering": "var(--warning)",
-    "Unfavourable": "var(--unfav)", "Not Assessed": "var(--mid)"
+    "Favourable": "var(--success)", "Unfavourable recovering": "var(--warning)",
+    "Unfavourable": "var(--unfav)", "Not assessed": "var(--mid)"
   };
+  const assessed = totalFeatures - condCounts["Not assessed"];
   let condHtml = '<div class="condition-bars">';
   for (const [label, count] of Object.entries(condCounts)) {
-    const pct = totalFeatures ? (count / totalFeatures * 100) : 0;
+    const isAssessed = label !== "Not assessed";
+    const pct = isAssessed && assessed ? (count / assessed * 100) : 0;
     condHtml += `<div class="cond-bar-row">
       <span class="cond-bar-label">${esc(label)}</span>
       <div class="cond-bar-track"><div class="cond-bar-fill" style="width:${pct.toFixed(1)}%;background:${condColours[label]}"></div></div>
-      <span class="cond-bar-count">${count} (${pct.toFixed(1)}%)</span>
+      <span class="cond-bar-count">${count}${isAssessed ? ` (${pct.toFixed(1)}%)` : ""}</span>
     </div>`;
   }
   condHtml += '</div>';
@@ -833,7 +825,7 @@ function renderSummaryPanel(cards) {
   pressHtml += '</div>';
 
   return `<div class="summary-panel">
-    <div class="summary-section"><h3>Feature condition (${totalFeatures} features across ${cards.length} sites)</h3>${condHtml}</div>
+    <div class="summary-section"><h3>Feature condition (${assessed} assessed features, ${cards.length} sites)</h3>${condHtml}</div>
     <div class="summary-section"><h3>Top pressures</h3>${pressHtml}</div>
   </div>`;
 }
@@ -841,14 +833,28 @@ function renderSummaryPanel(cards) {
 /* ═══════════════════════════════════════════════════════════
    CONDITION HELPERS
    ═══════════════════════════════════════════════════════════ */
+/* Groups a feature by its assessed condition. Recovering features are still
+   unfavourable, so they get their own group rather than counting as favourable. */
+function conditionGroup(f) {
+  const c = (f.condition || "").toLowerCase();
+  if (c.includes("recovering")) return "Unfavourable recovering";
+  if (c.includes("unfavourable")) return "Unfavourable";
+  if (c.includes("favourable")) return "Favourable";
+  return "Not assessed";
+}
+
 function getWorstCondition(features) {
-  const ranks = { "unfavourable": 4, "unfavourable declining": 5, "unfavourable no change": 4,
-    "unfavourable recovering": 3, "favourable declining": 2, "favourable": 1, "not assessed": 0 };
+  const rankOf = f => {
+    const group = conditionGroup(f);
+    const declining = (f.condition || "").toLowerCase().includes("declining");
+    if (group === "Unfavourable") return declining ? 5 : 4;
+    if (group === "Unfavourable recovering") return 3;
+    if (group === "Favourable") return declining ? 2 : 1;
+    return 0;
+  };
   let worst = ""; let worstRank = -1;
   for (const f of features) {
-    const s = (f.conditionSummary || "").toLowerCase();
-    const d = (f.condition || "").toLowerCase();
-    const rank = ranks[d] || ranks[s] || 0;
+    const rank = rankOf(f);
     if (rank > worstRank) { worstRank = rank; worst = f.condition || f.conditionSummary || ""; }
   }
   return worst;
@@ -1063,29 +1069,38 @@ function clearODResults() {
 const WQ_LAYERS = { 0: "Groundwater", 1: "Estuaries", 2: "Coastal", 3: "Loch", 4: "River" };
 const WQ_LAYER_IDS = Object.keys(WQ_LAYERS);
 
+const SEPA_PAGE_SIZE = 2000; // the most records SEPA returns per request
+
 async function querySepaLayer(layerId, params) {
-  const base = `${CONFIG.SEPA_BASE}/${layerId}/query`;
-  const fixed = {
-    outFields: "*",
-    inSR: "4326",
-    spatialRel: "esriSpatialRelIntersects",
-    returnGeometry: "false",
-    f: "json",
-    ...params,
-  };
-  const qs = Object.entries(fixed).map(([k, v]) => `${k}=${v}`).join("&");
-  const url = `${base}?${qs}`;
-  const resp = await fetch(url);
-  if (!resp.ok) throw new Error(`SEPA HTTP ${resp.status} for layer ${layerId}`);
-  const data = await resp.json();
-  if (data.error) {
-    const details = (data.error.details || []).join("; ");
-    throw new Error(`${data.error.message || "SEPA query failed"} (code ${data.error.code || "?"}${details ? ": " + details : ""}) — ${url}`);
+  const url = `${CONFIG.SEPA_BASE}/${layerId}/query`;
+  const features = [];
+  for (;;) {
+    const body = new URLSearchParams({
+      outFields: "*",
+      inSR: "4326",
+      spatialRel: "esriSpatialRelIntersects",
+      returnGeometry: "false",
+      orderByFields: "objectid",
+      resultOffset: String(features.length),
+      resultRecordCount: String(SEPA_PAGE_SIZE),
+      f: "json",
+      ...params,
+    });
+    // POST, because an area boundary is too long for a web address
+    const resp = await fetch(url, { method: "POST", body });
+    if (!resp.ok) throw new Error(`SEPA HTTP ${resp.status} for layer ${layerId}`);
+    const data = await resp.json();
+    if (data.error) throw new Error(`${data.error.message || "SEPA query failed"} (code ${data.error.code || "?"})`);
+    const page = data.features || [];
+    features.push(...page);
+    if (!data.exceededTransferLimit || !page.length) break;
   }
-  return (data.features || []).map(f => {
+  return features.map(f => {
     const a = f.attributes || {};
     return {
+      id: a.wb_id || a.water_body_id || null,
       name: a.WATER_BODY_NAME || a.water_body_name || a.WaterBodyName || "Unknown",
+      catchment: a.catchment || "",
       classification: a.OVERALL_CLASSIFICATION || a.overall_classification || a.OverallClassification || "Not assessed",
       year: a.CLASSIFICATION_YEAR || a.classification_year || a.ClassificationYear || null,
       targetClass: a.TARGET_CLASS || a.target_class || a.TargetClass || null,
@@ -1097,11 +1112,10 @@ async function querySepaLayer(layerId, params) {
 function deduplicateWQ(items) {
   const seen = new Map();
   for (const item of items) {
-    const key = `${item.name}\0${item.type}`;
+    // Match on SEPA's ID: different water bodies can share a name
+    const key = `${item.id || item.name}\0${item.type}`;
     const existing = seen.get(key);
-    if (!existing || (item.year && (!existing.year || item.year > existing.year))) {
-      seen.set(key, item);
-    }
+    if (!existing || (item.year && (!existing.year || item.year > existing.year))) seen.set(key, item);
   }
   return [...seen.values()];
 }
@@ -1126,40 +1140,44 @@ async function fetchWaterQualityByPoint(lat, lng, radiusKm) {
   return queryAllSepaLayers(params);
 }
 
-async function fetchWaterQualityByEnvelope(bbox) {
+async function fetchWaterQualityByArea(areaId, tolerance) {
+  // A simplified boundary keeps the request small; full ones can exceed 20 MB
+  const url = `${CONFIG.MAPIT_BASE}/area/${encodeURIComponent(areaId)}.geojson?simplify_tolerance=${tolerance}`;
+  const resp = await fetch(url, { headers: { "X-Api-Key": CONFIG.MAPIT_API_KEY } });
+  if (!resp.ok) throw new Error(`boundary HTTP ${resp.status}`);
   const params = {
-    geometry: `${bbox[0]},${bbox[1]},${bbox[2]},${bbox[3]}`,
-    geometryType: "esriGeometryEnvelope",
+    geometry: JSON.stringify(geojsonToEsriPolygon(await resp.json())),
+    geometryType: "esriGeometryPolygon",
   };
   return queryAllSepaLayers(params);
 }
 
-function geojsonBbox(geo) {
-  let mnLng = Infinity, mnLat = Infinity, mxLng = -Infinity, mxLat = -Infinity;
-  function walk(arr) {
-    if (typeof arr[0] === "number") {
-      if (arr[0] < mnLng) mnLng = arr[0]; if (arr[1] < mnLat) mnLat = arr[1];
-      if (arr[0] > mxLng) mxLng = arr[0]; if (arr[1] > mxLat) mxLat = arr[1];
-      return;
-    }
-    for (const c of arr) walk(c);
+/* SEPA's service expects outer rings clockwise and holes anticlockwise */
+function geojsonToEsriPolygon(geo) {
+  const g = geo.type === "Feature" ? geo.geometry : geo;
+  const polygons = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+  const rings = [];
+  for (const polygon of polygons) {
+    polygon.forEach((ring, i) => {
+      const pts = ring.map(([lng, lat]) => [+lng.toFixed(5), +lat.toFixed(5)]);
+      let area = 0;
+      for (let j = 1; j < pts.length; j++) area += (pts[j][0] - pts[j - 1][0]) * (pts[j][1] + pts[j - 1][1]);
+      const clockwise = area > 0;
+      rings.push(clockwise === (i === 0) ? pts : pts.reverse());
+    });
   }
-  function process(g) {
-    if (g.type === "Feature") process(g.geometry);
-    else if (g.type === "FeatureCollection") g.features.forEach(f => process(f));
-    else if (g.coordinates) walk(g.coordinates);
-  }
-  process(geo);
-  return [mnLng, mnLat, mxLng, mxLat];
+  return { rings, spatialReference: { wkid: 4326 } };
 }
 
-async function fetchAndRenderWaterQuality(lat, lng, radiusKm) {
-  radiusKm = radiusKm || parseInt(EL.radiusSlider.value, 10);
+/* Runs a water quality search, ignoring the result if a newer search has started */
+async function loadWaterQuality(search) {
+  const request = ++STATE.wqRequest;
   setWQStatus("loading", "Searching water bodies…");
   try {
-    const results = await fetchWaterQualityByPoint(lat, lng, radiusKm);
-    renderWaterQuality(results);
+    const results = await search();
+    if (request === STATE.wqRequest) renderWaterQuality(results);
   } catch (err) {
+    if (request !== STATE.wqRequest) return;
     setWQStatus("error", `Could not load water quality data: ${err.message}`);
     clearWQResults();
   }
@@ -1206,13 +1224,16 @@ function displayWQ() {
     const items = groups[type];
     if (!items || !items.length) continue;
     items.sort((a, b) => a.name.localeCompare(b.name));
+    const nameCounts = {};
+    for (const item of items) nameCounts[item.name] = (nameCounts[item.name] || 0) + 1;
     html += `<div class="wq-group"><h3 class="wq-group-title">${esc(type)} <span class="wq-group-count">(${items.length})</span></h3><div class="wq-items">`;
     for (const item of items) {
       const cls = wqClassCss(item.classification);
+      const label = nameCounts[item.name] > 1 && item.catchment ? `${item.name} (${item.catchment} catchment)` : item.name;
       const yearStr = item.year ? `<span class="wq-year">${esc(String(item.year))}</span>` : "";
       const targetStr = item.targetClass && item.targetClass !== item.classification
         ? `<span class="wq-target">\u2192 ${esc(item.targetClass)}</span>` : "";
-      html += `<div class="wq-item"><div class="wq-name">${esc(item.name)}</div><div class="wq-meta"><span class="wq-class ${cls}">${esc(item.classification)}</span>${yearStr}${targetStr}</div></div>`;
+      html += `<div class="wq-item"><div class="wq-name">${esc(label)}</div><div class="wq-meta"><span class="wq-class ${cls}">${esc(item.classification)}</span>${yearStr}${targetStr}</div></div>`;
     }
     html += "</div></div>";
   }
