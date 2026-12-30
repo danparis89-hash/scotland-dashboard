@@ -22,16 +22,16 @@
   --paper:#F4F5F7;
   --accent:#2E7D32;
   --accent-light:#e8f5e9;
-  --mid:#6C757D;
+  --mid:#59626A;
   --rule:#E0E0E0;
   --field-bg:#ffffff;
   --field-border:#BDBDBD;
-  --water:#0277BD;
+  --water:#026AA7;
   --water-light:#e1f5fe;
 
   /* Status colours */
   --success:#176b32;--success-light:#e2f0e6;
-  --warning:#b85c00;--warning-light:#fef3e5;
+  --warning:#9c4e00;--warning-light:#fef3e5;
   --unfav:#9e3a00;--unfav-light:#fef0e8;
   --unfav-decline:#c22929;
   --fav-decline:#8a6c00;--fav-decline-light:#fef9e1;
@@ -47,11 +47,11 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-heigh
 .hero{background:var(--accent);color:#fff;padding:4rem 2rem;margin-bottom:3rem;display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
 .hero-text{max-width:600px}
 .hero-title{font-family:var(--sans);font-size:3rem;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:.5rem}
-.hero-sub{font-size:1rem;color:rgba(255,255,255,0.9);letter-spacing:.05em;font-weight:600}
+.hero-sub{font-size:1rem;color:#fff;letter-spacing:.05em;font-weight:600}
 .cta-primary{background:#fff;color:var(--accent);font-weight:700;padding:1rem 2rem;text-decoration:none;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase;transition:all .2s ease;box-shadow:0 4px 12px rgba(0,0,0,0.1);border-radius:6px}
 .cta-primary:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.2);background:#fff}
-.hero-credit{display:block;margin-top:.75rem;font-size:.75rem;color:rgba(255,255,255,0.7);font-weight:400}
-.hero-credit a{color:#fff;text-decoration:none}
+.hero-credit{display:block;margin-top:.75rem;font-size:.75rem;color:#fff;font-weight:400}
+.hero-credit a{color:#fff;text-decoration:underline}
 .hero-credit a:hover{text-decoration:underline}
 
 /* ── Layout Scaffolding ── */
@@ -63,7 +63,7 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-heigh
 .section-title{font-family:var(--sans);font-size:1.8rem;font-weight:700;color:var(--ink)}
 .section-about-link{font-size:1rem;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
 .section-about-link:hover{text-decoration:underline}
-.placeholder-content{background:#fafafa;border:2px dashed var(--rule);padding:3rem;text-align:center;color:#6C757D;font-style:italic}
+.placeholder-content{background:#fafafa;border:2px dashed var(--rule);padding:3rem;text-align:center;color:#59626A;font-style:italic}
 
 /* ── Controls ── */
 .controls{display:grid;grid-template-columns:220px auto 1fr 1fr 1fr;gap:1rem;align-items:end;margin-bottom:0}
@@ -72,7 +72,7 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-heigh
 .field-row{display:flex;gap:0}
 .field-input{font-family:var(--sans);font-size:.85rem;padding:0 .75rem;height:40px;border:2px solid var(--field-border);background:var(--field-bg);color:var(--ink);outline:none;width:100%;transition:border-color .15s,box-shadow .15s;border-radius:6px}
 .field-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,125,50,0.15)}
-.field-input::placeholder{color:var(--mid);font-style:italic;opacity:0.6}
+.field-input::placeholder{color:var(--mid);font-style:italic;opacity:1}
 .btn-search{font-family:var(--sans);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:0 1.2rem;height:40px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s;border-radius:0 6px 6px 0}
 .field-row .field-input{border-radius:6px 0 0 6px;border-right:none}
 .btn-search:hover{background:#1b5e20;border-color:#1b5e20}
@@ -82,9 +82,10 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-heigh
 .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--field-bg);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:pointer}
 .radius-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--field-bg);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:pointer}
 .radius-value{font-size:.75rem;color:var(--mid);white-space:nowrap;min-width:3.5rem}
-select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236C757D' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .75rem center;padding-right:2rem}
+select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2359626A' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .75rem center;padding-right:2rem}
 
 /* ── Status & Lists ── */
+.data-date{font-size:.75rem;color:var(--mid);margin:-1rem 0 1rem}
 .status-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;min-height:1.5rem}
 .status-text{font-size:.75rem;color:var(--mid)}
 .status-text[data-state="error"]{color:var(--unfav-decline)}
@@ -117,6 +118,9 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
 .filter-chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chip-count{font-family:var(--mono);font-size:.6rem;opacity:.8}
 
+.site-header:focus-visible,.site-detail:focus-visible,.bw-header:focus-visible,.filter-chip:focus-visible,.btn-search:focus-visible,.radius-slider:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.filter-chip:focus-visible,.btn-search:focus-visible,.radius-slider:focus-visible{outline-offset:2px}
+
 .site-expand-icon{font-size:.8rem;color:var(--accent);transition:transform .15s;width:1.2rem;text-align:center}
 .site-row.open .site-expand-icon{transform:rotate(90deg)}
 
@@ -144,6 +148,7 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
 .feature-table td{padding:.6rem .5rem;border-bottom:1px solid var(--rule);vertical-align:top}
 .feature-table tbody tr:hover{background:var(--paper)}
 
+.assessed-age{display:block;font-size:.7rem;color:var(--mid)}
 .cond-tag{display:inline-block;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:.15rem .4rem;border-radius:3px}
 .pressure-list{font-size:.75rem;color:var(--ink);line-height:1.6}
 .pressure-item{display:inline-block;background:var(--paper);padding:.15rem .5rem;margin:.15rem .25rem .15rem 0;font-size:.7rem;border-radius:3px;border:1px solid var(--rule)}
@@ -154,7 +159,7 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
 .sitelink-link{font-size:.7rem;color:var(--accent);text-decoration:none;font-weight:600}
 .sitelink-link:hover{text-decoration:underline}
 
-.state-message{text-align:center;padding:4rem 2rem;color:#6C757D;background:#fafafa;border:2px dashed var(--rule)}
+.state-message{text-align:center;padding:4rem 2rem;color:#59626A;background:#fafafa;border:2px dashed var(--rule)}
 .state-message p{font-size:.9rem;max-width:36ch;margin:0 auto;line-height:1.6;font-style:normal}
 .state-message .state-icon{font-size:2.5rem;margin-bottom:1rem;display:block;opacity:.3;color:var(--mid)}
 
@@ -162,7 +167,7 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
 .spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--rule);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:.5rem}
 
 .colophon{padding-top:1rem;border-top:1px solid var(--rule);font-size:.7rem;color:var(--mid);display:flex;justify-content:space-between}
-.colophon a{color:var(--accent);text-decoration:none}
+.colophon a{color:var(--accent);text-decoration:underline}
 .colophon a:hover{text-decoration:underline}
 
 @media(max-width:900px){
@@ -181,6 +186,7 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
   .site-header{grid-template-columns:1fr auto;gap:.5rem;padding:.75rem 1rem}
   .site-name{white-space:normal;word-break:break-word}
   .site-meta{display:none}
+  .section-header{flex-wrap:wrap}
   .site-condition-summary{white-space:normal;max-width:10rem}
   .wq-item{flex-wrap:wrap;gap:.5rem}
   .wq-name{white-space:normal;width:100%}
@@ -291,7 +297,7 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
           </div>
         </div>
         <div class="field-group" style="align-self:end">
-          <span class="field-label" style="color:var(--rule);text-align:center;">or filter by</span>
+          <span class="field-label" style="text-align:center;">or filter by</span>
         </div>
         <div class="field-group">
           <label class="field-label" for="dd-uta">Local Authority</label>
@@ -314,14 +320,15 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
         <a href="aboutprotectedsites.html" class="section-about-link">About protected areas ➔</a>
       </header>
 
-      <div class="status-bar">
+      <p class="data-date">NatureScot condition assessments up to 31 March 2026.</p>
+      <div class="status-bar" role="status">
         <span class="status-text" id="status"></span>
         <span class="status-count" id="count"></span>
       </div>
 
       <div id="results">
         <div class="state-message" id="empty-state">
-          <span class="state-icon">⌖</span>
+          <span class="state-icon" aria-hidden="true">⌖</span>
           <p>Enter a Scottish postcode to find protected areas nearby, or select a region to view all sites.</p>
         </div>
       </div>
@@ -332,13 +339,14 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
         <h2 class="section-title">Other nature designations</h2>
         <a href="aboutotherdesignations.html" class="section-about-link">About other designations ➔</a>
       </header>
-      <div class="status-bar">
+      <p class="data-date">Data last updated April 2026.</p>
+      <div class="status-bar" role="status">
         <span class="status-text" id="od-status"></span>
         <span class="status-count" id="od-count"></span>
       </div>
       <div id="od-results">
         <div class="state-message" id="od-empty-state">
-          <span class="state-icon">⌖</span>
+          <span class="state-icon" aria-hidden="true">⌖</span>
           <p>Enter a Scottish postcode or select a region above to view other nature designations in your area.</p>
         </div>
       </div>
@@ -349,13 +357,14 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
         <h2 class="section-title">Water quality</h2>
         <a href="aboutwaterquality.html" class="section-about-link">About water quality ➔</a>
       </header>
-      <div class="status-bar">
+      <p class="data-date"><span id="wq-date">Loaded live from SEPA.</span></p>
+      <div class="status-bar" role="status">
         <span class="status-text" id="wq-status"></span>
         <span class="status-count" id="wq-count"></span>
       </div>
       <div id="wq-results">
         <div class="state-message" id="wq-empty-state">
-          <span class="state-icon">⌖</span>
+          <span class="state-icon" aria-hidden="true">⌖</span>
           <p>Enter a Scottish postcode or select a region above to view water quality classifications in your area.</p>
         </div>
       </div>
@@ -366,13 +375,14 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
         <h2 class="section-title">Bathing water quality</h2>
         <a href="aboutbathingwaterquality.html" class="section-about-link">About bathing water quality ➔</a>
       </header>
-      <div class="status-bar">
+      <p class="data-date">Data last updated April 2026, covering samples to the end of the 2025 season.</p>
+      <div class="status-bar" role="status">
         <span class="status-text" id="bw-status"></span>
         <span class="status-count" id="bw-count"></span>
       </div>
       <div id="bw-results">
         <div class="state-message" id="bw-empty-state">
-          <span class="state-icon">⌖</span>
+          <span class="state-icon" aria-hidden="true">⌖</span>
           <p>Enter a Scottish postcode or select a region above to view bathing water quality near you.</p>
         </div>
       </div>
@@ -392,7 +402,7 @@ const CONFIG = {
   MAPIT_API_KEY: "ELNTpDEh11ZUqJUj21zLAmKSWsBOCVSiSniMPIu6",
   MAPIT_BASE: "https://mapit.mysociety.org",
   DATA_DIR: "data/",
-  FILES: { siteData: "site_data.json", metadata: "metadata.json", regions: "regions.json", sites: "sites.json", pressures: "pressures.json", otherDesignations: "other_designations.geojson", bathingWater: "bathing_water.json" },
+  FILES: { siteData: "site_data.json", metadata: "metadata.json", regions: "regions.json", sites: "sites.json", pressures: "pressures.json", otherDesignations: "other_designations.json", bathingWater: "bathing_water.json" },
   PROXIMITY_KM: 10,
   SEPA_BASE: "https://map.sepa.org.uk/server/rest/services/Open/Hydrography/MapServer",
 };
@@ -421,7 +431,7 @@ const EL = {
 async function init() {
   setStatus("loading", "Loading data…");
   try {
-    const [siteData, metadata, regions, sites, pressures, otherDesigGeo, bathingWater] = await Promise.all([
+    const [siteData, metadata, regions, sites, pressures, otherDesigIndex, bathingWater] = await Promise.all([
       fetchJSON(CONFIG.DATA_DIR + CONFIG.FILES.siteData),
       fetchJSON(CONFIG.DATA_DIR + CONFIG.FILES.metadata),
       fetchJSON(CONFIG.DATA_DIR + CONFIG.FILES.regions),
@@ -432,7 +442,7 @@ async function init() {
     ]);
     STATE.siteData = siteData; STATE.metadata = metadata;
     STATE.regions = regions; STATE.sites = sites; STATE.pressures = pressures;
-    STATE.otherDesigIndex = buildDesignationIndex(otherDesigGeo);
+    STATE.otherDesigIndex = otherDesigIndex;
     STATE.bathingWater = bathingWater;
     populateDropdowns(); bindEvents(); setStatus("", "");
   } catch (err) {
@@ -534,7 +544,7 @@ async function handlePostcodeSearch() {
     }
 
     nearby.sort((a, b) => a.dist - b.dist);
-    STATE.lastQuery = `${raw.toUpperCase()} — ${nearby.length} sites within ${radiusKm}km`;
+    STATE.lastQuery = `Within ${radiusKm} km of ${raw.toUpperCase()}`;
     renderSites(nearby, true);
 
     const odResults = searchDesignationsByProximity(lat, lng, radiusKm);
@@ -621,8 +631,8 @@ function renderSites(sitesArr, showDistance) {
     const richPressures = (STATE.pressures[paCode] || {}).pressures || [];
     const features = (sd.features || []).map(f => {
       const matching = richPressures.filter(rp => rp.feature === f.name);
-      if (!matching.length) return f;
-      return { ...f, pressures: matching.map(rp => ({
+      if (!matching.length) return { ...f, designation: desigCode };
+      return { ...f, designation: desigCode, pressures: matching.map(rp => ({
         name: rp.pressureGroup || rp.pressure || "Unknown",
         pressure: rp.pressure || "",
         keyword: rp.keyword || "",
@@ -653,13 +663,7 @@ function renderSites(sitesArr, showDistance) {
       }
       if (c.area > existing.area) existing.area = c.area;
       if (c.dist !== null && (existing.dist === null || c.dist < existing.dist)) existing.dist = c.dist;
-      const existingFeatureKeys = new Set(existing.features.map(f => `${f.name}\0${f.category}`));
-      for (const f of c.features) {
-        if (!existingFeatureKeys.has(`${f.name}\0${f.category}`)) {
-          existing.features.push(f);
-          existingFeatureKeys.add(`${f.name}\0${f.category}`);
-        }
-      }
+      existing.features.push(...c.features);
       if (!existing.url && c.url) existing.url = c.url;
     } else {
       merged.set(key, { ...c, designations: [...c.designations], features: [...c.features] });
@@ -668,13 +672,14 @@ function renderSites(sitesArr, showDistance) {
 
   const cards = [];
   for (const c of merged.values()) {
+    c.features = groupAssessments(c.features);
     const pressureNames = new Set();
     c.features.forEach(f => (f.pressures || []).forEach(p => pressureNames.add(p.name)));
     cards.push({
       ...c,
       worstCondition: getWorstCondition(c.features),
       pressureCount: pressureNames.size,
-      featureCount: c.features.length,
+      featureCount: c.features.reduce((n, f) => n + f.count, 0),
     });
   }
 
@@ -689,6 +694,40 @@ function renderSites(sitesArr, showDistance) {
   displaySites();
 }
 
+/* A site can hold several designations, each with its own assessment of the same
+   feature. Identical assessments share a row; different ones each get their own. */
+function groupAssessments(features) {
+  const groups = new Map();
+  for (const f of features) {
+    const key = JSON.stringify([f.name, f.category, f.condition, f.lastAssessed, f.pressures]);
+    const group = groups.get(key);
+    if (!group) { groups.set(key, { ...f, designations: [f.designation], count: 1 }); continue; }
+    group.count++;
+    if (!group.designations.includes(f.designation)) group.designations.push(f.designation);
+  }
+  return [...groups.values()].sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+}
+
+/* Lets each result row open by mouse, Enter or Space, and reports its state to screen readers */
+function bindExpandableRows(container, rowSelector, headerSelector) {
+  container.querySelectorAll(rowSelector).forEach(row => {
+    const header = row.querySelector(headerSelector);
+    const toggle = () => header.setAttribute("aria-expanded", String(row.classList.toggle("open")));
+    header.addEventListener("click", toggle);
+    header.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      toggle();
+    });
+  });
+}
+
+/* Filtering redraws the list, so put keyboard focus back on the filter just used */
+function refocusFilter(container, attribute, value) {
+  const chip = [...container.querySelectorAll(`[${attribute}]`)].find(b => b.getAttribute(attribute) === value);
+  if (chip) chip.focus();
+}
+
 function displaySites() {
   const cards = STATE.currentSites;
   const active = STATE.activeFilters.sites;
@@ -697,29 +736,29 @@ function displaySites() {
   const catCounts = {};
   for (const c of cards) { const k = conditionClass(c.worstCondition); catCounts[k] = (catCounts[k] || 0) + 1; }
   const filtered = active.length ? cards.filter(c => active.includes(conditionClass(c.worstCondition))) : cards;
-  EL.count.textContent = `${filtered.length}${active.length ? `/${cards.length}` : ""} sites`;
+  EL.count.textContent = countLabel(filtered.length, cards.length, "site", "sites");
   let html = '<div class="filter-bar"><span class="filter-label">Filter:</span>';
   for (const k of COND_ORDER) {
     if (!catCounts[k]) continue;
-    html += `<button class="filter-chip${active.includes(k) ? " active" : ""}" data-fs="${k}">${COND_LABEL[k]} <span class="chip-count">${catCounts[k]}</span></button>`;
+    html += `<button class="filter-chip${active.includes(k) ? " active" : ""}" aria-pressed="${active.includes(k)}" data-fs="${k}">${COND_LABEL[k]} <span class="chip-count">${catCounts[k]}</span></button>`;
   }
   html += '</div>';
   html += renderSummaryPanel(filtered);
   html += '<div class="site-list">';
-  for (const c of filtered) {
+  for (const [idx, c] of filtered.entries()) {
     const distStr = c.dist !== null ? `<span class="site-distance">${c.dist} km</span>` : "";
     const cls = conditionClass(c.worstCondition);
     const lbl = c.worstCondition || "Not assessed";
     const areaStr = c.area ? `${Math.round(c.area)} ha` : "";
     const desigHtml = c.designations.map(d => `<span class="desig-tag">${esc(d)}</span>`).join("");
     html += `<div class="site-row" data-pa="${esc(c.paCode)}">
-      <div class="site-header">
+      <div class="site-header" role="button" tabindex="0" aria-expanded="false" aria-controls="site-detail-${idx}">
         <div class="site-name">${esc(c.name)}<span class="site-designations">${desigHtml}</span>${distStr}</div>
         <div class="site-meta">${esc(areaStr)}</div>
         <div class="site-condition-summary ${cls}">${esc(lbl)}</div>
-        <div class="site-expand-icon">▶</div>
+        <div class="site-expand-icon" aria-hidden="true">▶</div>
       </div>
-      <div class="site-detail">${renderFeatureTable(c)}</div>
+      <div class="site-detail" id="site-detail-${idx}" role="region" tabindex="0" aria-label="${esc(c.name).replace(/"/g, "&quot;")} features">${renderFeatureTable(c)}</div>
     </div>`;
   }
   html += '</div>';
@@ -730,15 +769,27 @@ function displaySites() {
       const i = STATE.activeFilters.sites.indexOf(k);
       if (i >= 0) STATE.activeFilters.sites.splice(i, 1); else STATE.activeFilters.sites.push(k);
       displaySites();
+      refocusFilter(EL.results, "data-fs", k);
     });
   });
-  EL.results.querySelectorAll(".site-row").forEach(row => {
-    row.querySelector(".site-header").addEventListener("click", () => row.classList.toggle("open"));
-  });
+  bindExpandableRows(EL.results, ".site-row", ".site-header");
+}
+
+/* Shows when a feature was assessed and how long ago that was */
+function assessedHtml(isoDate) {
+  const date = new Date(isoDate || "");
+  if (isNaN(date)) return "—";
+  const now = new Date();
+  let years = now.getUTCFullYear() - date.getUTCFullYear();
+  if (now.getUTCMonth() < date.getUTCMonth() || (now.getUTCMonth() === date.getUTCMonth() && now.getUTCDate() < date.getUTCDate())) years--;
+  const age = years < 1 ? "under a year ago" : years === 1 ? "1 year ago" : `${years} years ago`;
+  const label = date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return `${esc(label)}<span class="assessed-age">${age}</span>`;
 }
 
 function renderFeatureTable(card) {
-  const { features, url, localAuthority } = card;
+  const { features, designations, localAuthority } = card;
+  const showDesignation = designations.length > 1;
   let meta = "";
   if (localAuthority) meta += `<span>${esc(localAuthority)}</span>`;
   if (meta) meta = `<div style="margin-bottom:1rem;font-size:.75rem;color:var(--mid)">${meta}</div>`;
@@ -746,7 +797,7 @@ function renderFeatureTable(card) {
   if (!features.length) return meta + '<div class="no-pressures">No features recorded.</div>';
 
   let table = meta + `<table class="feature-table"><thead><tr>
-    <th>Feature</th><th>Category</th><th>Condition</th><th>Assessed</th><th>Pressures</th>
+    <th>Feature</th>${showDesignation ? "<th>Designation</th>" : ""}<th>Category</th><th>Condition</th><th>Assessed</th><th>Pressures</th>
   </tr></thead><tbody>`;
 
   for (const f of features) {
@@ -762,9 +813,10 @@ function renderFeatureTable(card) {
 
     table += `<tr>
       <td>${esc(f.name || "—")}</td>
+      ${showDesignation ? `<td>${esc(f.designations.join(", "))}</td>` : ""}
       <td>${esc(f.category || "—")}</td>
       <td><span class="cond-tag ${cClass}">${esc(f.condition || f.conditionSummary || "—")}</span></td>
-      <td>${esc(f.lastAssessed || "—")}</td>
+      <td>${assessedHtml(f.lastAssessed)}</td>
       <td class="pressure-list">${pressuresHtml}</td>
     </tr>`;
   }
@@ -782,12 +834,13 @@ function renderSummaryPanel(cards) {
 
   for (const c of cards) {
     for (const f of c.features) {
-      totalFeatures++;
-      condCounts[conditionGroup(f)]++;
+      // Each designation's assessment counts, as in NatureScot's statistics
+      totalFeatures += f.count;
+      condCounts[conditionGroup(f)] += f.count;
 
       for (const p of (f.pressures || [])) {
         const name = p.name || "Unknown";
-        pressureCounts[name] = (pressureCounts[name] || 0) + 1;
+        pressureCounts[name] = (pressureCounts[name] || 0) + f.count;
       }
     }
   }
@@ -847,7 +900,9 @@ function getWorstCondition(features) {
   const rankOf = f => {
     const group = conditionGroup(f);
     const declining = (f.condition || "").toLowerCase().includes("declining");
-    if (group === "Unfavourable") return declining ? 5 : 4;
+    // A feature being denotified should not outrank one that is still protected
+    const denotified = (f.condition || "").toLowerCase().includes("denotified");
+    if (group === "Unfavourable") return (declining ? 5 : 4) - (denotified ? 0.5 : 0);
     if (group === "Unfavourable recovering") return 3;
     if (group === "Favourable") return declining ? 2 : 1;
     return 0;
@@ -884,78 +939,20 @@ function haversine(lat1, lon1, lat2, lon2) {
 /* ═══════════════════════════════════════════════════════════
    HELPERS
    ═══════════════════════════════════════════════════════════ */
+/* "1 site", "2/14 sites" */
+function countLabel(shown, total, singular, plural) {
+  const count = shown === total ? String(total) : `${shown}/${total}`;
+  return `${count} ${total === 1 ? singular : plural}`;
+}
 function setStatus(state, text) {
   EL.status.dataset.state = state;
   EL.status.innerHTML = state === "loading" ? `<span class="spinner"></span>${esc(text)}` : esc(text);
 }
 function clearResults() {
-  EL.results.innerHTML = '<div class="state-message"><span class="state-icon">∅</span><p>No results to display.</p></div>';
+  EL.results.innerHTML = '<div class="state-message"><span class="state-icon" aria-hidden="true">∅</span><p>No results to display.</p></div>';
   EL.count.textContent = "";
 }
 function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
-
-/* ═══════════════════════════════════════════════════════════
-   OTHER DESIGNATIONS — INDEX
-   ═══════════════════════════════════════════════════════════ */
-function buildDesignationIndex(geojson) {
-  /* Group by code to merge exploded MultiPolygon fragments */
-  const groups = new Map();
-  for (const f of geojson.features) {
-    const code = f.properties.code;
-    if (!groups.has(code)) {
-      groups.set(code, {
-        name: f.properties.name || "Unknown",
-        designationType: f.properties.designation_type || "Other",
-        code,
-        allCoords: [],
-        rings: [],
-      });
-    }
-    const g = groups.get(code);
-    g.allCoords.push(...flattenCoords(f.geometry));
-    if (f.geometry.type === "Polygon") g.rings.push(f.geometry.coordinates[0]);
-  }
-  const index = [];
-  for (const g of groups.values()) {
-    const centroid = computeCentroid(g.allCoords);
-    const bbox = computeBbox(g.allCoords);
-    const area = g.rings.reduce((sum, ring) => sum + polygonAreaHa(ring), 0);
-    index.push({ name: g.name, designationType: g.designationType, code: g.code, lat: centroid[1], lng: centroid[0], bbox, area: Math.round(area) });
-  }
-  return index;
-}
-function polygonAreaHa(ring) {
-  const R = 6371000;
-  let a = 0;
-  for (let i = 0, n = ring.length; i < n; i++) {
-    const j = (i + 1) % n;
-    const lng1 = ring[i][0] * Math.PI / 180, lat1 = ring[i][1] * Math.PI / 180;
-    const lng2 = ring[j][0] * Math.PI / 180, lat2 = ring[j][1] * Math.PI / 180;
-    a += (lng2 - lng1) * (2 + Math.sin(lat1) + Math.sin(lat2));
-  }
-  return Math.abs(a) * R * R / 2 / 10000;
-}
-function flattenCoords(geometry) {
-  const coords = [];
-  (function recurse(arr) {
-    if (typeof arr[0] === "number") { coords.push(arr); return; }
-    for (const item of arr) recurse(item);
-  })(geometry.coordinates);
-  return coords;
-}
-function computeCentroid(coords) {
-  let sLng = 0, sLat = 0;
-  for (const [lng, lat] of coords) { sLng += lng; sLat += lat; }
-  return [sLng / coords.length, sLat / coords.length];
-}
-function computeBbox(coords) {
-  let mnLng = Infinity, mnLat = Infinity, mxLng = -Infinity, mxLat = -Infinity;
-  for (const [lng, lat] of coords) {
-    if (lng < mnLng) mnLng = lng; if (lat < mnLat) mnLat = lat;
-    if (lng > mxLng) mxLng = lng; if (lat > mxLat) mxLat = lat;
-  }
-  return [mnLng, mnLat, mxLng, mxLat];
-}
 
 /* ═══════════════════════════════════════════════════════════
    OTHER DESIGNATIONS — SEARCH
@@ -1008,7 +1005,7 @@ function pointInGeometry(lat, lng, geo) {
 function renderOtherDesignations(designations, showDistance) {
   if (!designations.length) {
     setODStatus("", "");
-    EL.odResults.innerHTML = '<div class="state-message"><span class="state-icon">∅</span><p>No other nature designations found in this area.</p></div>';
+    EL.odResults.innerHTML = '<div class="state-message"><span class="state-icon" aria-hidden="true">∅</span><p>No other nature designations found in this area.</p></div>';
     EL.odCount.textContent = "";
     return;
   }
@@ -1026,10 +1023,10 @@ function displayOD() {
   const typeCounts = {};
   for (const d of designations) { typeCounts[d.designationType] = (typeCounts[d.designationType] || 0) + 1; }
   const filtered = active.length ? designations.filter(d => active.includes(d.designationType)) : designations;
-  EL.odCount.textContent = `${filtered.length}${active.length ? `/${designations.length}` : ""} designations`;
+  EL.odCount.textContent = countLabel(filtered.length, designations.length, "designation", "designations");
   let html = '<div class="filter-bar"><span class="filter-label">Filter:</span>';
   for (const [t, cnt] of Object.entries(typeCounts).sort((a, b) => a[0].localeCompare(b[0]))) {
-    html += `<button class="filter-chip${active.includes(t) ? " active" : ""}" data-fo="${esc(t)}">${esc(t)} <span class="chip-count">${cnt}</span></button>`;
+    html += `<button class="filter-chip${active.includes(t) ? " active" : ""}" aria-pressed="${active.includes(t)}" data-fo="${esc(t)}">${esc(t)} <span class="chip-count">${cnt}</span></button>`;
   }
   html += '</div>';
   const groups = {};
@@ -1050,6 +1047,7 @@ function displayOD() {
       const i = STATE.activeFilters.od.indexOf(t);
       if (i >= 0) STATE.activeFilters.od.splice(i, 1); else STATE.activeFilters.od.push(t);
       displayOD();
+      refocusFilter(EL.odResults, "data-fo", t);
     });
   });
 }
@@ -1059,7 +1057,7 @@ function setODStatus(state, text) {
   EL.odStatus.innerHTML = state === "loading" ? `<span class="spinner"></span>${esc(text)}` : esc(text);
 }
 function clearODResults() {
-  EL.odResults.innerHTML = '<div class="state-message"><span class="state-icon">∅</span><p>No results to display.</p></div>';
+  EL.odResults.innerHTML = '<div class="state-message"><span class="state-icon" aria-hidden="true">∅</span><p>No results to display.</p></div>';
   EL.odCount.textContent = "";
 }
 
@@ -1189,12 +1187,14 @@ async function loadWaterQuality(search) {
 function renderWaterQuality(results) {
   if (!results.length) {
     setWQStatus("", "");
-    EL.wqResults.innerHTML = '<div class="state-message"><span class="state-icon">∅</span><p>No water body classifications found in this area.</p></div>';
+    EL.wqResults.innerHTML = '<div class="state-message"><span class="state-icon" aria-hidden="true">∅</span><p>No water body classifications found in this area.</p></div>';
     EL.wqCount.textContent = "";
     return;
   }
   setWQStatus("success", STATE.lastQuery || "");
   STATE.currentWQ = results;
+  const years = [...new Set(results.map(r => r.year).filter(Boolean))].sort();
+  $("#wq-date").textContent = years.length ? `Loaded live from SEPA. Classifications are for ${years.join(", ")}.` : "Loaded live from SEPA.";
   STATE.activeFilters.wq = [];
   displayWQ();
 }
@@ -1206,14 +1206,14 @@ function displayWQ() {
   const levelCounts = {};
   for (const r of results) { const l = extractWfdLevel(r.classification) || "Other"; levelCounts[l] = (levelCounts[l] || 0) + 1; }
   const filtered = active.length ? results.filter(r => active.includes(extractWfdLevel(r.classification) || "Other")) : results;
-  EL.wqCount.textContent = `${filtered.length}${active.length ? `/${results.length}` : ""} water bodies`;
+  EL.wqCount.textContent = countLabel(filtered.length, results.length, "water body", "water bodies");
   let html = '<div class="filter-bar"><span class="filter-label">Filter:</span>';
   for (const l of WFD_ORDER) {
     if (!levelCounts[l]) continue;
-    html += `<button class="filter-chip${active.includes(l) ? " active" : ""}" data-fwq="${l}">${l} <span class="chip-count">${levelCounts[l]}</span></button>`;
+    html += `<button class="filter-chip${active.includes(l) ? " active" : ""}" aria-pressed="${active.includes(l)}" data-fwq="${l}">${l} <span class="chip-count">${levelCounts[l]}</span></button>`;
   }
   if (levelCounts["Other"]) {
-    html += `<button class="filter-chip${active.includes("Other") ? " active" : ""}" data-fwq="Other">Other <span class="chip-count">${levelCounts["Other"]}</span></button>`;
+    html += `<button class="filter-chip${active.includes("Other") ? " active" : ""}" aria-pressed="${active.includes("Other")}" data-fwq="Other">Other <span class="chip-count">${levelCounts["Other"]}</span></button>`;
   }
   html += '</div>';
   html += renderWQSummary(filtered);
@@ -1244,6 +1244,7 @@ function displayWQ() {
       const i = STATE.activeFilters.wq.indexOf(l);
       if (i >= 0) STATE.activeFilters.wq.splice(i, 1); else STATE.activeFilters.wq.push(l);
       displayWQ();
+      refocusFilter(EL.wqResults, "data-fwq", l);
     });
   });
 }
@@ -1309,7 +1310,7 @@ function setWQStatus(state, text) {
   EL.wqStatus.innerHTML = state === "loading" ? `<span class="spinner"></span>${esc(text)}` : esc(text);
 }
 function clearWQResults() {
-  EL.wqResults.innerHTML = '<div class="state-message"><span class="state-icon">\u2205</span><p>No results to display.</p></div>';
+  EL.wqResults.innerHTML = '<div class="state-message"><span class="state-icon" aria-hidden="true">\u2205</span><p>No results to display.</p></div>';
   EL.wqCount.textContent = "";
 }
 
@@ -1333,7 +1334,7 @@ function searchAndRenderBathingWater(lat, lng, radiusKm) {
 function renderBathingWater(results, showDistance) {
   if (!results.length) {
     setBWStatus("", "");
-    EL.bwResults.innerHTML = '<div class="state-message"><span class="state-icon">\u2205</span><p>No bathing waters found in this area.</p></div>';
+    EL.bwResults.innerHTML = '<div class="state-message"><span class="state-icon" aria-hidden="true">\u2205</span><p>No bathing waters found in this area.</p></div>';
     EL.bwCount.textContent = "";
     return;
   }
@@ -1352,25 +1353,25 @@ function displayBW() {
   const classCounts = {};
   for (const r of results) { const c = r.classification || "Insufficient data"; classCounts[c] = (classCounts[c] || 0) + 1; }
   const filtered = active.length ? results.filter(r => active.includes(r.classification || "Insufficient data")) : results;
-  EL.bwCount.textContent = `${filtered.length}${active.length ? `/${results.length}` : ""} bathing waters`;
+  EL.bwCount.textContent = countLabel(filtered.length, results.length, "bathing water", "bathing waters");
   let html = '<div class="filter-bar"><span class="filter-label">Filter:</span>';
   for (const cls of BW_ORDER) {
     if (!classCounts[cls]) continue;
-    html += `<button class="filter-chip${active.includes(cls) ? " active" : ""}" data-fbw="${esc(cls)}">${esc(cls)} <span class="chip-count">${classCounts[cls]}</span></button>`;
+    html += `<button class="filter-chip${active.includes(cls) ? " active" : ""}" aria-pressed="${active.includes(cls)}" data-fbw="${esc(cls)}">${esc(cls)} <span class="chip-count">${classCounts[cls]}</span></button>`;
   }
   html += '</div>';
   html += renderBWSummary(filtered);
   html += '<div class="bw-items">';
-  for (const site of filtered) {
+  for (const [idx, site] of filtered.entries()) {
     const distStr = showDistance && site.dist !== null ? `<span class="site-distance">${site.dist} km</span>` : "";
     const clsCss = bwClassCss(site.classification);
     html += `<div class="bw-row">
-      <div class="bw-header">
+      <div class="bw-header" role="button" tabindex="0" aria-expanded="false" aria-controls="bw-detail-${idx}">
         <div class="bw-name">${esc(site.name)}${distStr}</div>
         <div class="bw-class ${clsCss}">${esc(site.classification)}</div>
-        <div class="bw-expand-icon">\u25B6</div>
+        <div class="bw-expand-icon" aria-hidden="true">\u25B6</div>
       </div>
-      <div class="bw-detail">${renderBWDetail(site)}</div>
+      <div class="bw-detail" id="bw-detail-${idx}">${renderBWDetail(site)}</div>
     </div>`;
   }
   html += '</div>';
@@ -1381,11 +1382,10 @@ function displayBW() {
       const i = STATE.activeFilters.bw.indexOf(c);
       if (i >= 0) STATE.activeFilters.bw.splice(i, 1); else STATE.activeFilters.bw.push(c);
       displayBW();
+      refocusFilter(EL.bwResults, "data-fbw", c);
     });
   });
-  EL.bwResults.querySelectorAll(".bw-row").forEach(row => {
-    row.querySelector(".bw-header").addEventListener("click", () => row.classList.toggle("open"));
-  });
+  bindExpandableRows(EL.bwResults, ".bw-row", ".bw-header");
 }
 
 function renderBWDetail(site) {
@@ -1469,7 +1469,7 @@ function setBWStatus(state, text) {
   EL.bwStatus.innerHTML = state === "loading" ? `<span class="spinner"></span>${esc(text)}` : esc(text);
 }
 function clearBWResults() {
-  EL.bwResults.innerHTML = '<div class="state-message"><span class="state-icon">\u2205</span><p>No results to display.</p></div>';
+  EL.bwResults.innerHTML = '<div class="state-message"><span class="state-icon" aria-hidden="true">\u2205</span><p>No results to display.</p></div>';
   EL.bwCount.textContent = "";
 }
 

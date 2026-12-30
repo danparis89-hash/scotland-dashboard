@@ -17,9 +17,9 @@
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --ink:#2C3E50;--paper:#F4F5F7;--accent:#0277BD;--accent-light:#e1f5fe;
-  --mid:#6C757D;--rule:#E0E0E0;--field-bg:#ffffff;
-  --success:#176b32;--warning:#b85c00;--unfav-decline:#c22929;
+  --ink:#2C3E50;--paper:#F4F5F7;--accent:#026AA7;--accent-light:#e1f5fe;
+  --mid:#59626A;--rule:#E0E0E0;--field-bg:#ffffff;
+  --success:#176b32;--warning:#9c4e00;--unfav-decline:#c22929;
   --mono:'JetBrains Mono','Fira Code','Consolas',monospace;
   --sans:system-ui,-apple-system,'Inter','Roboto',sans-serif;
 }
@@ -66,7 +66,7 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-heigh
 
 /* ── Footer ── */
 .colophon{margin-top:3rem;padding-top:.75rem;border-top:1px solid var(--rule);font-size:.65rem;color:var(--mid);display:flex;justify-content:space-between}
-.colophon a{color:var(--accent);text-decoration:none}
+.colophon a{color:var(--accent);text-decoration:underline}
 .colophon a:hover{text-decoration:underline}
 
 @media(max-width:600px){.frame{padding:1rem}.masthead{flex-direction:column;gap:.25rem;padding:1.25rem 1.5rem;align-items:flex-start}}
@@ -76,9 +76,9 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-heigh
 .hero-title{font-family:var(--sans);font-size:3rem;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:.5rem}
 .hero-title a{color:inherit;text-decoration:none}
 .hero-title a:hover{text-decoration:underline}
-.hero-sub{font-size:1rem;color:rgba(255,255,255,0.9);letter-spacing:.05em;font-weight:600}
-.hero-credit{display:block;margin-top:.75rem;font-size:.75rem;color:rgba(255,255,255,0.7);font-weight:400}
-.hero-credit a{color:#fff;text-decoration:none}
+.hero-sub{font-size:1rem;color:#fff;letter-spacing:.05em;font-weight:600}
+.hero-credit{display:block;margin-top:.75rem;font-size:.75rem;color:#fff;font-weight:400}
+.hero-credit a{color:#fff;text-decoration:underline}
 .hero-credit a:hover{text-decoration:underline}
 @media(max-width:700px){.hero{padding:2.5rem 1.5rem}.hero-title{font-size:2.2rem}}
 </style>
