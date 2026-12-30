@@ -117,18 +117,38 @@ const SEPA_BASE = "https://map.sepa.org.uk/server/rest/services/Open/Hydrography
 const WQ_LAYERS = { 0: "Groundwater", 1: "Estuaries", 2: "Coastal", 3: "Loch", 4: "River" };
 const WQ_LAYER_IDS = Object.keys(WQ_LAYERS);
 
+const SEPA_PAGE_SIZE = 2000; // the most records SEPA returns per request
+
 async function querySepaLayer(layerId, params) {
-  const base = `${SEPA_BASE}/${layerId}/query`;
-  const fixed = { outFields: "*", inSR: "4326", spatialRel: "esriSpatialRelIntersects", returnGeometry: "false", f: "json", ...params };
-  const qs = Object.entries(fixed).map(([k, v]) => `${k}=${v}`).join("&");
-  const resp = await fetch(`${base}?${qs}`);
-  if (!resp.ok) throw new Error(`SEPA HTTP ${resp.status} for layer ${layerId}`);
-  const data = await resp.json();
-  if (data.error) throw new Error(`${data.error.message || "SEPA query failed"} (code ${data.error.code || "?"})`);
-  return (data.features || []).map(f => {
+  const url = `${SEPA_BASE}/${layerId}/query`;
+  const features = [];
+  for (;;) {
+    const body = new URLSearchParams({
+      outFields: "*",
+      inSR: "4326",
+      spatialRel: "esriSpatialRelIntersects",
+      returnGeometry: "false",
+      orderByFields: "objectid",
+      resultOffset: String(features.length),
+      resultRecordCount: String(SEPA_PAGE_SIZE),
+      f: "json",
+      ...params,
+    });
+    // POST, because an area boundary is too long for a web address
+    const resp = await fetch(url, { method: "POST", body });
+    if (!resp.ok) throw new Error(`SEPA HTTP ${resp.status} for layer ${layerId}`);
+    const data = await resp.json();
+    if (data.error) throw new Error(`${data.error.message || "SEPA query failed"} (code ${data.error.code || "?"})`);
+    const page = data.features || [];
+    features.push(...page);
+    if (!data.exceededTransferLimit || !page.length) break;
+  }
+  return features.map(f => {
     const a = f.attributes || {};
     return {
+      id: a.wb_id || a.water_body_id || null,
       name: a.WATER_BODY_NAME || a.water_body_name || a.WaterBodyName || "Unknown",
+      catchment: a.catchment || "",
       classification: a.OVERALL_CLASSIFICATION || a.overall_classification || a.OverallClassification || "Not assessed",
       year: a.CLASSIFICATION_YEAR || a.classification_year || a.ClassificationYear || null,
       type: WQ_LAYERS[layerId],
@@ -139,7 +159,8 @@ async function querySepaLayer(layerId, params) {
 function deduplicateWQ(items) {
   const seen = new Map();
   for (const item of items) {
-    const key = `${item.name}\0${item.type}`;
+    // Match on SEPA's ID: different water bodies can share a name
+    const key = `${item.id || item.name}\0${item.type}`;
     const existing = seen.get(key);
     if (!existing || (item.year && (!existing.year || item.year > existing.year))) seen.set(key, item);
   }
@@ -204,10 +225,7 @@ function renderWQSummary(results) {
 
 async function init() {
   try {
-    const results = await queryAllSepaLayers({
-      geometry: "-7.7,54.6,-0.7,60.9",
-      geometryType: "esriGeometryEnvelope",
-    });
+    const results = await queryAllSepaLayers({ where: "1=1" });
     document.getElementById("summary-loading").style.display = "none";
     document.getElementById("summary").innerHTML = renderWQSummary(results);
   } catch (err) {
