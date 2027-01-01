@@ -118,7 +118,7 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
 .filter-chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chip-count{font-family:var(--mono);font-size:.6rem;opacity:.8}
 
-.site-header:focus-visible,.site-detail:focus-visible,.bw-header:focus-visible,.filter-chip:focus-visible,.btn-search:focus-visible,.radius-slider:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.site-header:focus-visible,.site-detail:focus-visible,.filter-chip:focus-visible,.btn-search:focus-visible,.radius-slider:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .filter-chip:focus-visible,.btn-search:focus-visible,.radius-slider:focus-visible{outline-offset:2px}
 
 .site-expand-icon{font-size:.8rem;color:var(--accent);transition:transform .15s;width:1.2rem;text-align:center}
@@ -225,49 +225,10 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
 #bathing-water .section-about-link{color:var(--water)}
 #water-quality .cond-bar-label{width:14rem}
 
-/* ── Bathing Water Quality ── */
-.bw-group{margin-bottom:1.5rem}
-.bw-group-title{font-size:.85rem;font-weight:700;color:var(--ink);margin-bottom:.5rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
-.bw-group-count{font-weight:400;color:var(--mid);font-size:.75rem}
-.bw-items{display:flex;flex-direction:column;gap:4px}
-.bw-row{border:1px solid var(--rule);background:var(--field-bg);cursor:pointer;transition:border-color .1s,box-shadow .15s;overflow:hidden}
-.bw-row:hover{border-color:var(--water);box-shadow:0 2px 8px rgba(2,119,189,0.1)}
-.bw-header{display:grid;grid-template-columns:1fr auto auto;gap:1rem;align-items:center;padding:.85rem 1.2rem}
-.bw-name{font-weight:700;font-size:.9rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bw-name .site-distance{font-family:var(--mono);font-weight:400;color:var(--mid);margin-left:.5rem;font-size:.75rem}
-.bw-class{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.2rem .6rem;border-radius:3px;white-space:nowrap}
-.bw-excellent{background:#dbeafe;color:#1d4ed8}
-.bw-good{background:var(--success-light);color:var(--success)}
-.bw-sufficient{background:#fef3c7;color:#92400e}
-.bw-poor{background:#fbe8e8;color:var(--unfav-decline)}
-.bw-unknown{background:var(--paper);color:var(--mid)}
-.bw-expand-icon{font-size:.8rem;color:var(--water);transition:transform .15s;width:1.2rem;text-align:center}
-.bw-row.open .bw-expand-icon{transform:rotate(90deg)}
-.bw-detail{display:none;border-top:1px solid var(--rule);padding:1rem 1.2rem;background:var(--field-bg)}
-.bw-row.open .bw-detail{display:block}
-.bw-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1rem}
-.bw-detail-section h4{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mid);margin-bottom:.5rem;font-weight:700}
-.bw-history{display:flex;gap:3px;align-items:end}
-.bw-history-bar{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
-.bw-history-track{height:3rem;display:flex;align-items:end}
-.bw-history-pip{width:14px;min-width:8px;border-radius:2px}
-.bw-history-year{font-size:.55rem;color:var(--mid);font-family:var(--mono)}
-.bw-sample-table{width:100%;border-collapse:collapse;font-size:.75rem}
-.bw-sample-table th{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--mid);padding:.4rem .5rem;text-align:left;border-bottom:2px solid var(--rule)}
-.bw-sample-table td{padding:.4rem .5rem;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.7rem}
-.bw-sample-table tbody tr:hover{background:var(--paper)}
-.bw-val-high{color:var(--unfav-decline);font-weight:700}
-.bw-yearly-stats{display:flex;flex-direction:column;gap:.35rem;font-size:.75rem}
-.bw-yearly-row{display:flex;justify-content:space-between;align-items:center;padding:.2rem 0}
-.bw-yearly-label{color:var(--ink);font-weight:600;font-size:.7rem}
-.bw-yearly-val{font-family:var(--mono);font-size:.7rem;color:var(--mid)}
 #bathing-water .section-header{border-bottom-color:var(--water-light)}
-#bathing-water .cond-bar-label{width:10rem}
-@media(max-width:600px){
-  .bw-header{grid-template-columns:1fr auto;gap:.5rem}
-  .bw-detail-grid{grid-template-columns:1fr}
-}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
+<link rel="stylesheet" href="bathing-water.css">
 </head>
 <body>
 
@@ -375,17 +336,8 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
         <h2 class="section-title">Bathing water quality</h2>
         <a href="aboutbathingwaterquality.html" class="section-about-link">About bathing water quality ➔</a>
       </header>
-      <p class="data-date">Data last updated April 2026, covering samples to the end of the 2025 season.</p>
-      <div class="status-bar" role="status">
-        <span class="status-text" id="bw-status"></span>
-        <span class="status-count" id="bw-count"></span>
-      </div>
-      <div id="bw-results">
-        <div class="state-message" id="bw-empty-state">
-          <span class="state-icon" aria-hidden="true">⌖</span>
-          <p>Enter a Scottish postcode or select a region above to view bathing water quality near you.</p>
-        </div>
-      </div>
+      <p class="data-date">SEPA ratings for 2027, published November 2026 and based on samples up to the 2026 season.</p>
+      <div id="bw-results"><p class="status-text"><span class="spinner"></span>Loading bathing waters…</p></div>
     </section>
 
     <footer class="colophon">
@@ -394,6 +346,7 @@ select.field-input{font-family:var(--sans);font-size:.8rem;cursor:pointer;appear
 
   </main>
 
+<script src="bathing-water.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════
    CONFIG
@@ -402,7 +355,7 @@ const CONFIG = {
   MAPIT_API_KEY: "ELNTpDEh11ZUqJUj21zLAmKSWsBOCVSiSniMPIu6",
   MAPIT_BASE: "https://mapit.mysociety.org",
   DATA_DIR: "data/",
-  FILES: { siteData: "site_data.json", metadata: "metadata.json", regions: "regions.json", sites: "sites.json", pressures: "pressures.json", otherDesignations: "other_designations.json", bathingWater: "bathing_water.json" },
+  FILES: { siteData: "site_data.json", metadata: "metadata.json", regions: "regions.json", sites: "sites.json", pressures: "pressures.json", otherDesignations: "other_designations.json", bathingWater: "bathing_water.json", coastline: "coastline.json" },
   PROXIMITY_KM: 10,
   SEPA_BASE: "https://map.sepa.org.uk/server/rest/services/Open/Hydrography/MapServer",
 };
@@ -410,9 +363,9 @@ const CONFIG = {
 /* ═══════════════════════════════════════════════════════════
    STATE
    ═══════════════════════════════════════════════════════════ */
-const STATE = { siteData: null, metadata: null, regions: null, sites: null, pressures: null, otherDesigIndex: null, bathingWater: null, lastQuery: null, wqRequest: 0,
-  currentSites: null, currentOD: null, showDistanceOD: false, currentWQ: null, currentBW: null, showDistanceBW: false,
-  activeFilters: { sites: [], od: [], wq: [], bw: [] } };
+const STATE = { siteData: null, metadata: null, regions: null, sites: null, pressures: null, otherDesigIndex: null, lastQuery: null, wqRequest: 0,
+  currentSites: null, currentOD: null, showDistanceOD: false, currentWQ: null,
+  activeFilters: { sites: [], od: [], wq: [] } };
 
 const $ = s => document.querySelector(s);
 const EL = {
@@ -422,32 +375,52 @@ const EL = {
   status: $("#status"), count: $("#count"), results: $("#results"),
   odStatus: $("#od-status"), odCount: $("#od-count"), odResults: $("#od-results"),
   wqStatus: $("#wq-status"), wqCount: $("#wq-count"), wqResults: $("#wq-results"),
-  bwStatus: $("#bw-status"), bwCount: $("#bw-count"), bwResults: $("#bw-results"),
+  bwResults: $("#bw-results"),
 };
 
 /* ═══════════════════════════════════════════════════════════
    INIT
    ═══════════════════════════════════════════════════════════ */
 async function init() {
+  loadBathingWater();
   setStatus("loading", "Loading data…");
   try {
-    const [siteData, metadata, regions, sites, pressures, otherDesigIndex, bathingWater] = await Promise.all([
+    const [siteData, metadata, regions, sites, pressures, otherDesigIndex] = await Promise.all([
       fetchJSON(CONFIG.DATA_DIR + CONFIG.FILES.siteData),
       fetchJSON(CONFIG.DATA_DIR + CONFIG.FILES.metadata),
       fetchJSON(CONFIG.DATA_DIR + CONFIG.FILES.regions),
       fetchJSON(CONFIG.DATA_DIR + CONFIG.FILES.sites),
       fetchJSON(CONFIG.DATA_DIR + CONFIG.FILES.pressures),
       fetchJSON(CONFIG.DATA_DIR + CONFIG.FILES.otherDesignations),
-      fetchJSON(CONFIG.DATA_DIR + CONFIG.FILES.bathingWater),
     ]);
     STATE.siteData = siteData; STATE.metadata = metadata;
     STATE.regions = regions; STATE.sites = sites; STATE.pressures = pressures;
     STATE.otherDesigIndex = otherDesigIndex;
-    STATE.bathingWater = bathingWater;
     populateDropdowns(); bindEvents(); setStatus("", "");
   } catch (err) {
     setStatus("error", `Failed to load data: ${err.message}`);
   }
+}
+
+/* The bathing water section shows all of Scotland until an area is chosen. It loads
+   separately, so a search made before it is ready is kept and applied afterwards. */
+let bathingReady = false, bathingPending = null;
+async function loadBathingWater() {
+  try {
+    const [data, coast] = await Promise.all([
+      fetchJSON(CONFIG.DATA_DIR + CONFIG.FILES.bathingWater),
+      fetchJSON(CONFIG.DATA_DIR + CONFIG.FILES.coastline),
+    ]);
+    BathingWater.mount(EL.bwResults, data, coast);
+    bathingReady = true;
+    if (bathingPending) bathingPending();
+    EL.bwResults.addEventListener("bw-show-all", () => BathingWater.showAll());
+  } catch (err) {
+    EL.bwResults.innerHTML = `<p class="status-text" data-state="error">Failed to load bathing waters: ${esc(err.message)}</p>`;
+  }
+}
+function showBathingWater(show) {
+  if (bathingReady) show(); else bathingPending = show;
 }
 
 async function fetchJSON(path) {
@@ -552,7 +525,8 @@ async function handlePostcodeSearch() {
 
     loadWaterQuality(() => fetchWaterQualityByPoint(lat, lng, radiusKm));
 
-    searchAndRenderBathingWater(lat, lng, radiusKm);
+    const nearLabel = STATE.lastQuery.replace(/^W/, "w");
+    showBathingWater(() => BathingWater.showNear(lat, lng, radiusKm, nearLabel));
 
   } catch (err) {
     if (err.message.includes("Usage limit")) setStatus("error", "MapIt API quota exceeded.");
@@ -571,7 +545,7 @@ async function handleDropdownFilter() {
       labels.push(dd.options[dd.selectedIndex].textContent);
     }
   }
-  if (!selectedIds.length) { STATE.wqRequest++; clearResults(); clearODResults(); clearWQResults(); clearBWResults(); setStatus("", ""); setODStatus("", ""); setWQStatus("", ""); setBWStatus("", ""); return; }
+  if (!selectedIds.length) { STATE.wqRequest++; clearResults(); clearODResults(); clearWQResults(); showBathingWater(() => BathingWater.showAll()); setStatus("", ""); setODStatus("", ""); setWQStatus("", ""); return; }
 
   const siteSet = new Set();
   for (const areaId of selectedIds) {
@@ -586,7 +560,8 @@ async function handleDropdownFilter() {
   // Regions are larger, so their boundary is simplified a little more
   const tolerance = EL.ddSPE.value ? 0.001 : 0.0005;
   loadWaterQuality(() => fetchWaterQualityByArea(selectedIds[0], tolerance));
-  setBWStatus("loading", "Searching bathing waters…");
+  const areaLabel = STATE.lastQuery;
+  showBathingWater(() => BathingWater.showArea(selectedIds[0], areaLabel));
   try {
     const areaUrl = `${CONFIG.MAPIT_BASE}/area/${encodeURIComponent(selectedIds[0])}.geojson`;
     const areaResp = await fetch(areaUrl, { headers: { "X-Api-Key": CONFIG.MAPIT_API_KEY } });
@@ -599,15 +574,9 @@ async function handleDropdownFilter() {
     }
     odResults.sort((a, b) => a.name.localeCompare(b.name));
     renderOtherDesignations(odResults, false);
-
-    const bwInArea = (STATE.bathingWater || []).filter(s => pointInGeometry(s.lat, s.lng, areaGeo));
-    bwInArea.sort((a, b) => a.name.localeCompare(b.name));
-    renderBathingWater(bwInArea.map(s => ({ ...s, dist: null })), false);
   } catch {
     setODStatus("error", "Could not load boundary data.");
     clearODResults();
-    setBWStatus("error", "Could not load boundary data.");
-    clearBWResults();
   }
 }
 
@@ -1312,165 +1281,6 @@ function setWQStatus(state, text) {
 function clearWQResults() {
   EL.wqResults.innerHTML = '<div class="state-message"><span class="state-icon" aria-hidden="true">\u2205</span><p>No results to display.</p></div>';
   EL.wqCount.textContent = "";
-}
-
-/* ═══════════════════════════════════════════════════════════
-   BATHING WATER QUALITY
-   ═══════════════════════════════════════════════════════════ */
-function searchAndRenderBathingWater(lat, lng, radiusKm) {
-  if (!STATE.bathingWater) { setBWStatus("", ""); return; }
-  setBWStatus("loading", "Searching bathing waters…");
-  const results = [];
-  for (const site of STATE.bathingWater) {
-    const dist = haversine(lat, lng, site.lat, site.lng);
-    if (dist <= radiusKm) {
-      results.push({ ...site, dist: Math.round(dist * 10) / 10 });
-    }
-  }
-  results.sort((a, b) => a.dist - b.dist);
-  renderBathingWater(results, true);
-}
-
-function renderBathingWater(results, showDistance) {
-  if (!results.length) {
-    setBWStatus("", "");
-    EL.bwResults.innerHTML = '<div class="state-message"><span class="state-icon" aria-hidden="true">\u2205</span><p>No bathing waters found in this area.</p></div>';
-    EL.bwCount.textContent = "";
-    return;
-  }
-  setBWStatus("success", STATE.lastQuery || "");
-  STATE.currentBW = results;
-  STATE.showDistanceBW = showDistance;
-  STATE.activeFilters.bw = [];
-  displayBW();
-}
-
-function displayBW() {
-  const results = STATE.currentBW;
-  const showDistance = STATE.showDistanceBW;
-  const active = STATE.activeFilters.bw;
-  const BW_ORDER = ["Excellent","Good","Sufficient","Poor","Insufficient data"];
-  const classCounts = {};
-  for (const r of results) { const c = r.classification || "Insufficient data"; classCounts[c] = (classCounts[c] || 0) + 1; }
-  const filtered = active.length ? results.filter(r => active.includes(r.classification || "Insufficient data")) : results;
-  EL.bwCount.textContent = countLabel(filtered.length, results.length, "bathing water", "bathing waters");
-  let html = '<div class="filter-bar"><span class="filter-label">Filter:</span>';
-  for (const cls of BW_ORDER) {
-    if (!classCounts[cls]) continue;
-    html += `<button class="filter-chip${active.includes(cls) ? " active" : ""}" aria-pressed="${active.includes(cls)}" data-fbw="${esc(cls)}">${esc(cls)} <span class="chip-count">${classCounts[cls]}</span></button>`;
-  }
-  html += '</div>';
-  html += renderBWSummary(filtered);
-  html += '<div class="bw-items">';
-  for (const [idx, site] of filtered.entries()) {
-    const distStr = showDistance && site.dist !== null ? `<span class="site-distance">${site.dist} km</span>` : "";
-    const clsCss = bwClassCss(site.classification);
-    html += `<div class="bw-row">
-      <div class="bw-header" role="button" tabindex="0" aria-expanded="false" aria-controls="bw-detail-${idx}">
-        <div class="bw-name">${esc(site.name)}${distStr}</div>
-        <div class="bw-class ${clsCss}">${esc(site.classification)}</div>
-        <div class="bw-expand-icon" aria-hidden="true">\u25B6</div>
-      </div>
-      <div class="bw-detail" id="bw-detail-${idx}">${renderBWDetail(site)}</div>
-    </div>`;
-  }
-  html += '</div>';
-  EL.bwResults.innerHTML = html;
-  EL.bwResults.querySelectorAll("[data-fbw]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const c = btn.dataset.fbw;
-      const i = STATE.activeFilters.bw.indexOf(c);
-      if (i >= 0) STATE.activeFilters.bw.splice(i, 1); else STATE.activeFilters.bw.push(c);
-      displayBW();
-      refocusFilter(EL.bwResults, "data-fbw", c);
-    });
-  });
-  bindExpandableRows(EL.bwResults, ".bw-row", ".bw-header");
-}
-
-function renderBWDetail(site) {
-  let html = '<div class="bw-detail-grid">';
-
-  // Classification history chart
-  if (site.classHistory && site.classHistory.length) {
-    html += '<div class="bw-detail-section"><h4>Classification history</h4><div class="bw-history">';
-    const classColours = { "Excellent": "#2563eb", "Good": "#176b32", "Sufficient": "#b8860b", "Poor": "#c22929" };
-    const classPixels = { "Excellent": 48, "Good": 36, "Sufficient": 24, "Poor": 12 };
-    for (const h of site.classHistory) {
-      const col = classColours[h.class] || "var(--mid)";
-      const px = classPixels[h.class] || 6;
-      html += `<div class="bw-history-bar"><div class="bw-history-track"><div class="bw-history-pip" style="height:${px}px;background:${col}" title="${esc(h.class)} (${esc(String(h.year))})"></div></div><span class="bw-history-year">${esc(String(h.year).slice(-2))}</span></div>`;
-    }
-    html += '</div></div>';
-  }
-
-  // Yearly summary stats
-  if (site.yearly && Object.keys(site.yearly).length) {
-    html += '<div class="bw-detail-section"><h4>Recent seasons (litter / sewage detected)</h4><div class="bw-yearly-stats">';
-    const years = Object.keys(site.yearly).sort().reverse();
-    for (const yr of years) {
-      const y = site.yearly[yr];
-      const litterStr = `Litter: ${y.litter_present}/${y.n}`;
-      const sewageStr = `Sewage: ${y.sewage_present}/${y.n}`;
-      html += `<div class="bw-yearly-row"><span class="bw-yearly-label">${yr} (${y.n} samples)</span><span class="bw-yearly-val">${litterStr} &nbsp; ${sewageStr}</span></div>`;
-    }
-    html += '</div></div>';
-  }
-
-  html += '</div>';
-
-  // Latest season samples table
-  if (site.latestSamples && site.latestSamples.length) {
-    html += `<div class="bw-detail-section"><h4>${site.latestYear} samples</h4>`;
-    html += '<table class="bw-sample-table"><thead><tr><th>Date</th><th>Litter</th><th>Sewage solids</th></tr></thead><tbody>';
-    for (const s of [...site.latestSamples].reverse()) {
-      const lClass = s.litter && s.litter !== "None" && s.litter !== "Trace" ? ' class="bw-val-high"' : "";
-      const sClass = s.sewage && s.sewage !== "None" && s.sewage !== "Trace" ? ' class="bw-val-high"' : "";
-      html += `<tr><td style="font-family:var(--sans)">${esc(s.date)}</td><td${lClass}>${esc(s.litter || "—")}</td><td${sClass}>${esc(s.sewage || "—")}</td></tr>`;
-    }
-    html += '</tbody></table></div>';
-  }
-
-  return html;
-}
-
-function renderBWSummary(results) {
-  const classCounts = {};
-  for (const r of results) {
-    classCounts[r.classification] = (classCounts[r.classification] || 0) + 1;
-  }
-  const total = results.length;
-  const levelOrder = ["Excellent", "Good", "Sufficient", "Poor", "Insufficient data"];
-  const levelColours = { "Excellent": "#2563eb", "Good": "var(--success)", "Sufficient": "#b8860b", "Poor": "var(--unfav-decline)", "Insufficient data": "var(--mid)" };
-
-  let classHtml = '<div class="condition-bars">';
-  for (const label of levelOrder) {
-    const count = classCounts[label] || 0;
-    if (!count) continue;
-    const pct = total ? (count / total * 100) : 0;
-    classHtml += `<div class="cond-bar-row"><span class="cond-bar-label">${esc(label)}</span><div class="cond-bar-track"><div class="cond-bar-fill" style="width:${pct.toFixed(1)}%;background:${levelColours[label]}"></div></div><span class="cond-bar-count">${count} (${pct.toFixed(1)}%)</span></div>`;
-  }
-  classHtml += '</div>';
-
-  return `<div class="summary-panel"><div class="summary-section"><h3>Bathing water classification (${total} sites)</h3>${classHtml}</div></div>`;
-}
-
-function bwClassCss(classification) {
-  const c = (classification || "").toLowerCase();
-  if (c === "excellent") return "bw-excellent";
-  if (c === "good") return "bw-good";
-  if (c === "sufficient") return "bw-sufficient";
-  if (c === "poor") return "bw-poor";
-  return "bw-unknown";
-}
-
-function setBWStatus(state, text) {
-  EL.bwStatus.dataset.state = state;
-  EL.bwStatus.innerHTML = state === "loading" ? `<span class="spinner"></span>${esc(text)}` : esc(text);
-}
-function clearBWResults() {
-  EL.bwResults.innerHTML = '<div class="state-message"><span class="state-icon" aria-hidden="true">\u2205</span><p>No results to display.</p></div>';
-  EL.bwCount.textContent = "";
 }
 
 document.addEventListener("DOMContentLoaded", init);
